@@ -1,17 +1,27 @@
 #include <iostream>
 #include <fstream>
+#include <string>
 using namespace std;
 
 /// learning the basics
 
 int main()
 {
-  ofstream file("notes.txt");
+  ifstream file("stock.txt");
   if(!file){
     cout << "Could not open the file.";
     return 1;
   }
-  file << "Hi Trevor" << endl;
-  file << "Can we make a meaningful project together?";
+string item;
+string input;
+cout << "Enter stationery item" << endl;
+getline(cin, item);
+  while (getline(file, input)){
+    if (input == item){
+      cout << "Item is in stock, adding to cart" << endl;
+      return 0;
+    }
+  }
+  cout << "The item is out of stock, sorry" << endl;
   return 0;
 }
